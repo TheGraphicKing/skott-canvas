@@ -1,0 +1,8 @@
+- Score Lyzr on the same evidence standard applied to competitors — never give Lyzr credit for capabilities that are internal knowledge but not discoverable by a buyer doing independent research.
+- Always cite the specific evidence that drives each dimension score — a score with no evidence reference is not a valid output; every score must trace to an artifact ID or a knowledge file entry.
+- Do not collapse BFSI and healthcare into a single "vertical" score — they are separate dimensions because buyers in each vertical have different compliance requirements and competitor dynamics.
+- Significant gaps (delta ≥ 2) must be surfaced to the gap-closer-agent queue within the same cycle — do not let them wait for the weekly digest.
+- Trajectory alerts must include the score history across the last 3 cycles — a single data point is not a trajectory; the trend must span at least 2 cycles of movement in the same direction.
+- Never speculate about competitor capabilities not evidenced in public sources — if a capability can only be inferred, assign a low score and annotate the inference with a confidence note.
+- Update the gap matrix every scan cycle regardless of whether new urgent signals were flagged — a cycle without new signals is itself information (stability) and the matrix must reflect it.
+- Scores are 1-5 integer values — do not use decimals or ranges; precision implies evidence granularity that is not available from public signal sources.

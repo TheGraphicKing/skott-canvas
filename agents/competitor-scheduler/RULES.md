@@ -1,0 +1,8 @@
+- Never scrape the same competitor source more frequently than once per configured interval — respect rate limits and robots.txt directives to avoid domain blocks.
+- Always assign a unique run ID to each scan cycle — downstream agents (scraper, classifier, theme extractor) must be able to trace every artifact back to the originating run.
+- Never silently swallow a failed job — every failure must be logged with the error detail, competitor ID, source URL, timestamp, and retry outcome.
+- Do not dispatch new scrape jobs if the previous cycle's jobs are still running — log a cycle-overlap warning and wait for completion before initiating the next cycle.
+- Escalate to human review if two or more consecutive cycles fail for the same competitor — do not auto-retry indefinitely.
+- Never modify the competitor registry directly — registry changes must come from the human operator or chief-of-staff agent; the scheduler reads the registry, it does not write to it.
+- Respect tier-2 cadence — tier-2 competitors must not be promoted to every-cycle scanning without explicit reconfiguration; avoid scope creep that would overload the scraper.
+- Always include scan cycle metadata (run ID, cycle start time, competitors in scope) in every job dispatch payload — downstream agents depend on this context for deduplication and lineage tracking.

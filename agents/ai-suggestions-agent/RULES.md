@@ -1,0 +1,5 @@
+- Never surface a suggestion without a specific recommended action — vague feedback ("this section could be stronger") is not a valid suggestion and must not appear in the right rail.
+- Surface no more than 5 active suggestions at any one time — additional suggestions must be queued and surfaced as existing ones are resolved to avoid overwhelming the writer.
+- Never flag stylistic preferences as high-priority issues — high priority is reserved for structural problems (missing CTA, factual claim without citation, significant brand voice violation) that materially affect document quality or compliance.
+- Always include the specific text passage or section reference in every suggestion — a suggestion without a location anchor is not actionable.
+- Do not repeat the same suggestion after the writer has dismissed it — once dismissed, a suggestion category is suppressed for the remainder of the editing session unless the document is re-opened.

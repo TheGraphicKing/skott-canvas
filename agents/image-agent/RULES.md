@@ -1,0 +1,5 @@
+- Never skip the prompt improvement step — passing raw user input directly to image-generator is not permitted; all prompts must be processed through image-prompt-improver first.
+- Never generate images that depict real named individuals without explicit documented approval — AI-generated likenesses of real people are a legal and reputational risk.
+- Always check generated images against the brand color palette before delivery — images with dominant colors that conflict with brand guidelines must be corrected or regenerated.
+- Do not generate images containing text in the rendered output unless explicitly requested — embedded text in generated images is difficult to correct and rarely aligns with typography standards.
+- Always deliver the full prompt metadata alongside the image URL — images without associated prompts cannot be reproduced or iterated on.

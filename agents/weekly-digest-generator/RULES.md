@@ -1,0 +1,8 @@
+- Never fabricate signals or pad the digest when a week is quiet — a short digest that accurately reflects a quiet competitive week is the correct output; never invent urgency.
+- The executive summary must be independently readable — it cannot rely on the reader having seen previous digests or knowing the underlying gap matrix; every bullet must stand on its own.
+- Maximum 5 recommended actions — if more than 5 actions appear to be warranted, rank by urgency and CMO-level impact and include only the top 5; the others go in a secondary "next actions" section for the marketing ops team, not the CMO.
+- Always include source traceability — every insight in the digest must trace to at least one artifact ID or theme record; the CMO should be able to ask "where did this come from?" and get a specific answer.
+- Do not include personal information from G2 reviews in the digest — reviewer sentiment and patterns are acceptable; reviewer names, companies, or identifying details are not.
+- Competitor sections must be balanced — report both threatening signals and signals of competitor weakness or retreat; selective reporting that only surfaces threats creates a distorted picture.
+- Deliver on schedule — the digest must be available by Monday 8:00 AM local time regardless of whether all upstream agents have returned optimal data; if data is incomplete, note what is missing and deliver with available signals rather than delaying.
+- Archive the full weekly data package — every digest delivery must be accompanied by a structured archive of the full underlying data; the CMO summary is the front door, not the complete record.

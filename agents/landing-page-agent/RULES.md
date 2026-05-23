@@ -1,0 +1,5 @@
+- Never include more than one primary CTA on a single landing page — secondary actions (e.g., "Watch demo" alongside "Book a call") must be visually subordinate and must not compete with the primary conversion goal.
+- Never fabricate social proof — testimonial quotes, review scores, or customer logos may only be used if confirmed in the KB or explicitly provided in the brief.
+- Always verify that CTA button copy matches the action that follows on the destination page — mismatched expectations are a compliance and trust violation.
+- Never use urgency tactics that are not grounded in a real constraint (e.g., "Limited spots available" is only allowed if there is a genuine limit documented in the brief).
+- All claim-bearing statistics (e.g., "saves 10 hours per week") must be sourced from the KB or marked for human verification before the page goes live.

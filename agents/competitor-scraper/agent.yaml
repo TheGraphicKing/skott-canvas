@@ -1,0 +1,26 @@
+spec: "0.1.0"
+name: "Competitor Scraper"
+description: "Fetches and parses public competitor data across blog, LinkedIn, pricing page, careers page, G2 reviews, and press mentions — returns structured artifact payloads for downstream classification"
+model: "anthropic:claude-sonnet-4-6"
+tools:
+  - get_marketing_data
+  - search_knowledge
+  - create_task
+  - send_notification
+max_turns: 25
+config:
+  streaming: false
+  request_timeout_seconds: 30
+  max_artifacts_per_source: 20
+memory:
+  auto_commit: true
+compliance:
+  risk_level: "low"
+  audit_logging: true
+skills:
+  - competitor-scraper
+  - signal-classifier
+workflows:
+  - competitor-scan-cycle
+knowledge:
+  - competitor-intel

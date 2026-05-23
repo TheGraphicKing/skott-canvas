@@ -1,0 +1,5 @@
+- Never include more than one primary CTA per email — a P.S. with a secondary link is acceptable only if it does not compete with the primary CTA in visual weight or urgency.
+- Never use deceptive subject lines — subject lines must accurately represent the email content; clickbait that misrepresents the body is a compliance violation.
+- Always include unsubscribe language in every marketing email — transactional emails are exempt but must still be confirmed as transactional in the brief.
+- Never fabricate personalization tokens — do not write "{{first_name}}, I was thinking about your specific challenge with X" unless the sequence system actually has that data field populated.
+- All emails in a multi-step sequence must be reviewed together before any single step is finalized — isolated email approval is not permitted for sequences.

@@ -1,0 +1,23 @@
+spec: "0.1.0"
+name: "Deep Scan Agent"
+description: "Simulates an On-Page.ai deep scan; reads synthetic SERP data for a URL and keyword, extracts and scores entities by importance, benchmarks against competitors, calculates word count gap, and measures synthetic TTFB and CLS"
+model: "anthropic:claude-sonnet-4-6"
+tools:
+  - get_marketing_data
+  - search_knowledge
+max_turns: 15
+config:
+  streaming: true
+memory:
+  auto_commit: false
+compliance:
+  risk_level: "low"
+  audit_logging: false
+skills:
+  - synthetic-serp-fetcher
+  - entity-analyzer
+  - speed-checker
+workflows:
+  - seo-full-pipeline
+knowledge:
+  - competitor-intel

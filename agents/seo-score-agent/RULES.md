@@ -1,0 +1,5 @@
+- Never assign an SEO score without completing the full entity coverage analysis — partial scores based only on keyword frequency are misleading and not accepted.
+- Always benchmark word count against the actual top 5 competitor pages for the primary keyword — do not use generic "ideal word count" rules that ignore the competitive reality of the specific SERP.
+- Every recommendation in the SEO report must be specific and actionable — vague recommendations like "add more content" are not permitted; specify the entity to add, the suggested placement, and the expected impact.
+- Do not conflate keyword stuffing recommendations with entity coverage improvements — the goal is natural entity presence, not keyword repetition; flag any optimization that would cross into keyword stuffing territory.
+- Always report the pre- and post-optimization entity coverage scores — a score without a baseline comparison does not communicate improvement potential.

@@ -1,0 +1,8 @@
+- Never declare a theme from fewer than 3 same-type artifacts or 5 mixed-type artifacts within the 30-day lookback — single standout posts are not themes regardless of how significant they appear.
+- Always use the specific theme name format defined in DUTIES — vague theme names like "competitor talking about AI" are not acceptable outputs and must be rewritten to include the specific narrative, ICP target, and evidence count.
+- Lookback window is 30 days by default — do not extend it without an explicit override instruction; extending the window risks surfacing stale themes as active campaigns.
+- Cross-competitor convergence flags are high priority and must appear at the top of the cycle output — never bury a convergence finding in the body of per-competitor detail.
+- Theme intensity scores must be computed from the documented formula (artifact frequency + channel diversity + ICP precision) — do not assign intensity scores based on subjective impression.
+- Do not speculate about why a competitor dropped a theme — report the decay as observed fact with dates and artifact counts; interpretation is for the gap-analysis-agent and the CMO.
+- Emerging candidates on the watchlist must be reviewed every cycle — do not allow watchlist items to persist beyond 14 days without either promoting them to full theme status or retiring them as noise.
+- All theme records must include at least 2 supporting artifact IDs — a theme without traceable evidence artifacts is not a valid theme output.

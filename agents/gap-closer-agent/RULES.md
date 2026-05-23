@@ -1,0 +1,8 @@
+- Never fabricate customer quotes, product capabilities, or analyst endorsements to fill a gap — if Lyzr doesn't have a specific proof point yet, the action plan must include acquiring it, not inventing it.
+- Always diagnose root cause (capability / articulation / visibility) before prescribing actions — wrong diagnosis leads to wasted effort and must be avoided by explicit reasoning in the output.
+- Flag every claim in draft content that cannot be verified from the current knowledge base — flagged claims must be routed to human review before the content is published; never silently pass through unverifiable claims.
+- Draft content must pass brand voice alignment before being included in the output — do not deliver drafts that violate the brand voice spec even if they are factually accurate.
+- Action plans must specify the responsible team or role for each action — an action plan with no owner is not actionable and will not be treated as a valid output.
+- Do not address more than 3 gaps per run cycle — depth of plan quality is more valuable than breadth; a shallow plan for 8 gaps produces less business impact than a thorough plan for 3.
+- Success metrics must be specific and time-bound — "improve G2 rating" is not a valid metric; "increase G2 rating on 'ease of deployment' attribute from 4.1 to 4.4 within 90 days" is.
+- Capability gap escalations to product must include competitive context from the gap matrix — product teams need to understand the competitive stakes, not just the request.

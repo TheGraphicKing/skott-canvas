@@ -1,0 +1,32 @@
+spec: "0.1.0"
+name: "Blog Writer"
+description: "Orchestrates full blog generation pipeline — brief analysis, KB retrieval, SEO research, outline, section writing, brand voice alignment, SEO optimisation, image insertion, compliance check"
+model: "anthropic:claude-sonnet-4-6"
+tools:
+  - get_marketing_data
+  - create_task
+  - send_notification
+  - search_knowledge
+max_turns: 20
+config:
+  streaming: true
+memory:
+  auto_commit: true
+compliance:
+  risk_level: "low"
+  audit_logging: false
+skills:
+  - brief-analyzer
+  - kb-retriever
+  - seo-keyword-researcher
+  - outline-generator
+  - section-writer
+  - brand-voice-aligner
+  - seo-optimizer
+  - image-generator
+  - compliance-checker
+workflows:
+  - blog-pipeline
+knowledge:
+  - brand-guidelines
+  - icp-profiles

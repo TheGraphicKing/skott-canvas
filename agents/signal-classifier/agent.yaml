@@ -1,0 +1,25 @@
+spec: "0.1.0"
+name: "Signal Classifier"
+description: "Classifies each scraped competitor artifact into a signal type and assigns an impact score (0-10) based on ICP overlap and strategic relevance to Lyzr's market position"
+model: "anthropic:claude-sonnet-4-6"
+tools:
+  - search_knowledge
+  - get_marketing_data
+  - create_task
+max_turns: 20
+config:
+  streaming: false
+memory:
+  auto_commit: true
+compliance:
+  risk_level: "low"
+  audit_logging: true
+skills:
+  - signal-classifier
+  - impact-scorer
+workflows:
+  - competitor-scan-cycle
+knowledge:
+  - competitor-intel
+  - icp-profiles
+  - brand-guidelines

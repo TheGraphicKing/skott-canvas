@@ -1,0 +1,40 @@
+spec: "0.1.0"
+name: "SEO Orchestrator"
+description: "Top-level SEO pipeline orchestrator that receives a URL and keyword, selects the correct recipe, delegates to specialist sub-agents, tracks progress in a manifest, and returns a ranked list of fixes with an audit report"
+model: "anthropic:claude-sonnet-4-6"
+tools:
+  - get_marketing_data
+  - create_task
+  - send_notification
+  - search_knowledge
+max_turns: 40
+config:
+  streaming: true
+memory:
+  auto_commit: true
+compliance:
+  risk_level: "medium"
+  audit_logging: true
+  human_oversight: true
+skills:
+  - manifest-manager
+  - synthetic-serp-fetcher
+  - html-report-generator
+sub_agents:
+  - deep-scan-agent
+  - entity-gap-agent
+  - internal-linking-agent
+  - content-refresh-agent
+  - sub-headline-agent
+  - image-alt-text-agent
+  - speed-diagnostic-agent
+  - cannibalization-agent
+  - local-seo-agent
+  - audit-report-generator
+  - rescan-verifier
+workflows:
+  - seo-full-pipeline
+  - seo-quick-win
+knowledge:
+  - brand-guidelines
+  - competitor-intel

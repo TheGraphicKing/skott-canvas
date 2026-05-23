@@ -1,0 +1,23 @@
+spec: "0.1.0"
+name: "Sub-Headline Agent"
+description: "Audits H1, H2, and H3 tags for keyword relevance and entity coverage; rewrites headlines that fail coverage or intent tests; ensures header hierarchy is correct and aligned with SERP intent"
+model: "anthropic:claude-sonnet-4-6"
+tools:
+  - get_marketing_data
+  - search_knowledge
+max_turns: 12
+config:
+  streaming: true
+memory:
+  auto_commit: false
+compliance:
+  risk_level: "low"
+  audit_logging: false
+skills:
+  - entity-analyzer
+  - content-editor
+  - manifest-manager
+workflows:
+  - seo-full-pipeline
+knowledge:
+  - brand-guidelines

@@ -1,0 +1,25 @@
+spec: "0.1.0"
+name: "Cannibalization Agent"
+description: "Identifies pages on the same domain that compete for the same search intent as the target page (Recipe #17); clusters them by intent overlap; recommends canonical, consolidation, or differentiation strategies"
+model: "anthropic:claude-sonnet-4-6"
+tools:
+  - get_marketing_data
+  - search_knowledge
+max_turns: 15
+config:
+  streaming: true
+memory:
+  auto_commit: false
+compliance:
+  risk_level: "medium"
+  audit_logging: true
+  human_oversight: true
+skills:
+  - cannibalization-finder
+  - synthetic-serp-fetcher
+  - manifest-manager
+workflows:
+  - seo-full-pipeline
+  - cannibalization-audit
+knowledge:
+  - competitor-intel

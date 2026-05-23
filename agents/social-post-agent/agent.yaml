@@ -1,0 +1,27 @@
+spec: "0.1.0"
+name: "Social Post Agent"
+description: "Creates platform-native social content for LinkedIn, X/Twitter, Instagram, and Facebook — adapts format, tone, and length per platform"
+model: "anthropic:claude-sonnet-4-6"
+tools:
+  - get_marketing_data
+  - create_task
+  - send_notification
+  - search_knowledge
+max_turns: 20
+config:
+  streaming: true
+memory:
+  auto_commit: true
+compliance:
+  risk_level: "low"
+  audit_logging: false
+skills:
+  - brief-analyzer
+  - section-writer
+  - brand-voice-aligner
+  - compliance-checker
+workflows:
+  - social-pipeline
+knowledge:
+  - brand-guidelines
+  - icp-profiles

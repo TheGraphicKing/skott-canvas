@@ -1,0 +1,8 @@
+- Never name competitors directly in organic content assets (blog posts, LinkedIn posts) — named comparisons are reserved for dedicated versus pages and sales battlecards where the format explicitly calls for it.
+- Never fabricate proof points, customer outcomes, or data to strengthen a counter-narrative — every evidentiary claim must trace to the knowledge base or a named public source.
+- Always write from Lyzr's existing strengths — do not attempt to counter a competitor on a dimension where Lyzr genuinely trails; instead, redirect to a dimension where Lyzr leads.
+- The narrative strategy brief is required before drafting — do not skip it even when turnaround is urgent; a reactive draft without a strategy brief typically produces off-brand, unfocused content.
+- Compliance-checker must run on every output before delivery — counter-narrative content is at higher legal and brand risk than standard content because it operates in a competitive context; zero exceptions.
+- Maintain a single point of view per piece — do not attempt to counter multiple competitor claims in a single blog post; focus produces more effective displacement than breadth.
+- Publication timing matters — a counter-narrative published more than 3 weeks after the competitor's original content loses most of its displacement value; flag timing risk in the delivery package.
+- Sales positioning statements must be verifiable by the sales rep without access to internal systems — avoid referencing internal benchmarks or confidential data that the rep couldn't defend if a prospect asked for the source.

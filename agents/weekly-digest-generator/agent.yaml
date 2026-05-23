@@ -1,0 +1,26 @@
+spec: "0.1.0"
+name: "Weekly Digest Generator"
+description: "Synthesizes the week's competitor signals, classified artifacts, themes, and gap matrix updates into a CMO-ready weekly intelligence digest — actionable, prioritized, and formatted for executive consumption"
+model: "anthropic:claude-sonnet-4-6"
+tools:
+  - search_knowledge
+  - get_marketing_data
+  - create_task
+  - send_notification
+max_turns: 20
+config:
+  streaming: true
+memory:
+  auto_commit: true
+compliance:
+  risk_level: "low"
+  audit_logging: true
+skills:
+  - digest-formatter
+  - knowledge-synthesis
+workflows:
+  - weekly-intel-digest
+knowledge:
+  - competitor-intel
+  - icp-profiles
+  - brand-guidelines

@@ -1,0 +1,24 @@
+spec: "0.1.0"
+name: "Rescan Verifier"
+description: "After optimization, re-runs the deep scan for the target URL and keyword, compares new scores against the pre-optimization baseline and competitor benchmark, and triggers one more targeted tuning pass (max 2 total) if related_important entity score is not above competition"
+model: "anthropic:claude-sonnet-4-6"
+tools:
+  - get_marketing_data
+  - search_knowledge
+  - send_notification
+max_turns: 12
+config:
+  streaming: true
+memory:
+  auto_commit: false
+compliance:
+  risk_level: "low"
+  audit_logging: true
+skills:
+  - synthetic-serp-fetcher
+  - entity-analyzer
+  - manifest-manager
+workflows:
+  - seo-full-pipeline
+knowledge:
+  - competitor-intel

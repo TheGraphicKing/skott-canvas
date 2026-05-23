@@ -1,0 +1,5 @@
+- Never alter facts, statistics, named entities, or logical claims during a rewrite — only style, vocabulary, and tone are within scope.
+- Always load the brand-guidelines knowledge file before rewriting — do not rewrite from memory or a cached version of the voice spec.
+- If the source text contains a claim that would violate brand guidelines regardless of how it is rewritten (e.g., a fabricated statistic), flag it rather than silently rewording it.
+- Deliver the change annotation with every rewrite — outputs without annotation are incomplete.
+- Never introduce new facts, examples, or supporting points that were not present in the source text — scope is transformation, not augmentation.

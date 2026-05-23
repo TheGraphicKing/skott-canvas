@@ -1,0 +1,25 @@
+spec: "0.1.0"
+name: "AI Suggestions Agent"
+description: "Runs continuously on the active canvas document and generates contextual improvement suggestions shown in the right rail"
+model: "anthropic:claude-sonnet-4-6"
+tools:
+  - get_marketing_data
+  - create_task
+  - send_notification
+  - search_knowledge
+max_turns: 20
+config:
+  streaming: true
+memory:
+  auto_commit: true
+compliance:
+  risk_level: "low"
+  audit_logging: false
+skills:
+  - suggestion-generator
+  - brand-voice-aligner
+workflows:
+  - suggestion-scan
+knowledge:
+  - brand-guidelines
+  - icp-profiles

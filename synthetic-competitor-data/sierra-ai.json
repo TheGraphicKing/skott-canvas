@@ -1,0 +1,20 @@
+{
+  "competitor": "Sierra AI",
+  "domain": "sierra.ai",
+  "lastRefreshed": "2026-05-23T00:00:00Z",
+  "blogPosts": [
+    { "title": "Building enterprise-grade customer service AI", "url": "/blog/enterprise-cx-ai", "publishedAt": "2026-05-19" },
+    { "title": "HIPAA compliance for AI agents — our approach", "url": "/blog/hipaa-ai-agents", "publishedAt": "2026-05-14" }
+  ],
+  "pricingSignals": [
+    { "tier": "Enterprise only", "price": "Custom", "detectedAt": "2026-05-01", "change": "no-change" }
+  ],
+  "linkedinPosts": [
+    { "author": "Co-CEO Bret Taylor", "snippet": "Thrilled to announce WeWork and Sonos as Sierra customers.", "reactions": 4100, "daysAgo": 3 },
+    { "author": "Co-CEO Clay Bavor", "snippet": "Healthcare CX AI with HIPAA built in — not bolted on.", "reactions": 3200, "daysAgo": 5 }
+  ],
+  "g2Reviews": [
+    { "rating": 4, "snippet": "Fast deployment, solid CX automation. Limited to support use cases.", "daysAgo": 8 },
+    { "rating": 5, "snippet": "Best customer-facing AI agent we've deployed. Bret's team moves fast.", "daysAgo": 12 }
+  ]
+}

@@ -1,0 +1,22 @@
+spec: "0.1.0"
+name: "Entity Gap Agent"
+description: "Compares the target page's entity set against the merged competitor entity set from deep scan output; produces a ranked gap list with insertion guidance for the content-refresh-agent"
+model: "anthropic:claude-sonnet-4-6"
+tools:
+  - get_marketing_data
+  - search_knowledge
+max_turns: 12
+config:
+  streaming: true
+memory:
+  auto_commit: false
+compliance:
+  risk_level: "low"
+  audit_logging: false
+skills:
+  - entity-gap-finder
+  - entity-analyzer
+workflows:
+  - seo-full-pipeline
+knowledge:
+  - competitor-intel

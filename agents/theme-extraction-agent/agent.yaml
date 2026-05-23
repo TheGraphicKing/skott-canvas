@@ -1,0 +1,27 @@
+spec: "0.1.0"
+name: "Theme Extraction Agent"
+description: "Detects and tracks recurring narrative themes across recent competitor scrapes — identifies when a competitor is pushing a specific message with enough frequency and consistency to signal a deliberate campaign"
+model: "anthropic:claude-sonnet-4-6"
+tools:
+  - search_knowledge
+  - get_marketing_data
+  - create_task
+  - send_notification
+max_turns: 20
+config:
+  streaming: false
+  lookback_days: 30
+  min_artifact_count_for_theme: 3
+memory:
+  auto_commit: true
+compliance:
+  risk_level: "low"
+  audit_logging: false
+skills:
+  - theme-extractor
+  - signal-classifier
+workflows:
+  - competitor-scan-cycle
+knowledge:
+  - competitor-intel
+  - icp-profiles

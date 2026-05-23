@@ -1,0 +1,19 @@
+{
+  "competitor": "Adept AI",
+  "domain": "adept.ai",
+  "lastRefreshed": "2026-05-23T00:00:00Z",
+  "blogPosts": [
+    { "title": "Introducing ACT-2: 3x faster computer-use actions", "url": "/blog/act-2", "publishedAt": "2026-05-22" },
+    { "title": "Enterprise API access is now generally available", "url": "/blog/enterprise-api-ga", "publishedAt": "2026-05-15" }
+  ],
+  "pricingSignals": [
+    { "tier": "Enterprise only", "price": "Custom ($100K+ ACV)", "detectedAt": "2026-05-20", "change": "removed-free-tier" }
+  ],
+  "linkedinPosts": [
+    { "author": "CEO", "snippet": "ACT-2 is the fastest computer-use model we've shipped. Try it.", "reactions": 1200, "daysAgo": 2 },
+    { "author": "CPO (new hire)", "snippet": "Excited to join Adept and bring enterprise product depth to AGI.", "reactions": 2400, "daysAgo": 4 }
+  ],
+  "g2Reviews": [
+    { "rating": 4, "snippet": "Impressive speed on desktop automation. Enterprise support is new.", "daysAgo": 14 }
+  ]
+}

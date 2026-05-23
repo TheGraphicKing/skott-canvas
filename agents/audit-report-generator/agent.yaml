@@ -1,0 +1,24 @@
+spec: "0.1.0"
+name: "Audit Report Generator"
+description: "Produces the final styled HTML audit report covering all pipeline changes with before/after comparisons, full audit trail, prioritized fix list, entity score progression, and a 30/60/90-day action plan"
+model: "anthropic:claude-sonnet-4-6"
+tools:
+  - get_marketing_data
+  - search_knowledge
+  - send_notification
+max_turns: 15
+config:
+  streaming: true
+memory:
+  auto_commit: true
+compliance:
+  risk_level: "low"
+  audit_logging: true
+skills:
+  - html-report-generator
+  - manifest-manager
+  - pdf-exporter
+workflows:
+  - seo-full-pipeline
+knowledge:
+  - brand-guidelines

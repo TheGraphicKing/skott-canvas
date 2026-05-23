@@ -1,0 +1,22 @@
+{
+  "competitor": "Moveworks",
+  "domain": "moveworks.com",
+  "lastRefreshed": "2026-05-23T00:00:00Z",
+  "blogPosts": [
+    { "title": "Why enterprise AI deployments fail at scale", "url": "/blog/enterprise-ai-scale", "publishedAt": "2026-05-21" },
+    { "title": "Employee experience AI — the $4.2 trillion opportunity", "url": "/blog/ex-ai-opportunity", "publishedAt": "2026-05-20" },
+    { "title": "Creator Studio v3: build AI workflows without code", "url": "/blog/creator-studio-v3", "publishedAt": "2026-05-18" }
+  ],
+  "pricingSignals": [
+    { "tier": "Enterprise Plus", "price": "$45/user/month", "detectedAt": "2026-05-23", "change": "new-tier" }
+  ],
+  "linkedinPosts": [
+    { "author": "CMO", "snippet": "Enterprise Plus is live — 12 new customers in week 1", "reactions": 2100, "daysAgo": 1 },
+    { "author": "CEO", "snippet": "Lowest TCO in enterprise AI. Not a claim — a proof point.", "reactions": 3400, "daysAgo": 3 }
+  ],
+  "g2Reviews": [
+    { "rating": 4, "snippet": "Powerful but took 4 months to see ROI — slow onboarding", "daysAgo": 5 },
+    { "rating": 5, "snippet": "Best IT helpdesk AI we've used. Deflected 70% of tickets.", "daysAgo": 7 },
+    { "rating": 2, "snippet": "Implementation complexity underestimated. Support team was helpful but timeline slipped.", "daysAgo": 10 }
+  ]
+}

@@ -1,0 +1,23 @@
+spec: "0.1.0"
+name: "Image Alt Text Agent"
+description: "Audits all images on the target page for missing, generic, or keyword-poor alt-text; rewrites alt-text to be descriptive, entity-rich, and accessibility-compliant; records all changes in the manifest"
+model: "anthropic:claude-sonnet-4-6"
+tools:
+  - get_marketing_data
+  - search_knowledge
+max_turns: 10
+config:
+  streaming: true
+memory:
+  auto_commit: false
+compliance:
+  risk_level: "low"
+  audit_logging: false
+skills:
+  - content-editor
+  - manifest-manager
+  - entity-analyzer
+workflows:
+  - seo-full-pipeline
+knowledge:
+  - brand-guidelines

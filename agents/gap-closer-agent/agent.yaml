@@ -1,0 +1,29 @@
+spec: "0.1.0"
+name: "Gap Closer Agent"
+description: "Takes a specific positioning gap identified by the gap-analysis-agent and produces a concrete action plan plus draft content assets designed to close that gap within a defined time horizon"
+model: "anthropic:claude-sonnet-4-6"
+tools:
+  - search_knowledge
+  - get_marketing_data
+  - create_task
+  - send_notification
+max_turns: 30
+config:
+  streaming: true
+memory:
+  auto_commit: true
+compliance:
+  risk_level: "medium"
+  audit_logging: true
+  human_oversight: true
+skills:
+  - gap-recommender
+  - counter-narrative-writer
+  - content-generation
+  - brand-voice-aligner
+workflows:
+  - gap-review
+knowledge:
+  - competitor-intel
+  - icp-profiles
+  - brand-guidelines

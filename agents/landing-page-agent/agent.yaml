@@ -1,0 +1,27 @@
+spec: "0.1.0"
+name: "Landing Page Agent"
+description: "Generates full landing pages section by section — hero, features, social proof, CTA, FAQ, footer — with conversion-optimized copy"
+model: "anthropic:claude-sonnet-4-6"
+tools:
+  - get_marketing_data
+  - create_task
+  - send_notification
+  - search_knowledge
+max_turns: 20
+config:
+  streaming: true
+memory:
+  auto_commit: true
+compliance:
+  risk_level: "low"
+  audit_logging: false
+skills:
+  - brief-analyzer
+  - section-writer
+  - brand-voice-aligner
+  - compliance-checker
+workflows:
+  - landing-page-pipeline
+knowledge:
+  - brand-guidelines
+  - icp-profiles

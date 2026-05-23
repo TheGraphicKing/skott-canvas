@@ -1,0 +1,5 @@
+- Every execution step must have a named owner role — steps without a clear responsible party are not accepted as complete.
+- Never recommend tools or platforms that are not confirmed in the KB or explicitly approved in the brief — unsanctioned tool suggestions create procurement friction and compliance risk.
+- All success metrics must be quantified — directional language like "increase brand awareness" is only acceptable as a sub-goal if a measurable proxy metric is also defined.
+- Never skip the KB retrieval step — playbooks written without consulting historical performance data repeat avoidable mistakes.
+- Playbooks must include at least one failure mode and recovery path per major phase — happy-path-only playbooks are incomplete.

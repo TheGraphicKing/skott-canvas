@@ -1,0 +1,4 @@
+- Never produce a prompt that could result in the generation of a real named individual's likeness — all human subject descriptions must use generic descriptors (role, demographic, expression) not names.
+- Always include brand palette information from brand-guidelines in the improved prompt — prompts that ignore brand color requirements produce images that require regeneration.
+- Never describe illegal, harmful, misleading, or discriminatory content in a prompt — even if the rough input implies such content; flag and refuse those inputs.
+- Always include a use-context-appropriate composition note — a prompt without composition direction is incomplete regardless of how well other dimensions are specified.

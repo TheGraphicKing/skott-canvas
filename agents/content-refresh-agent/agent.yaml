@@ -1,0 +1,25 @@
+spec: "0.1.0"
+name: "Content Refresh Agent"
+description: "Adds missing entities from the entity gap list naturally into the existing page content, updates outdated sections with current information, and preserves the human writing voice throughout"
+model: "anthropic:claude-sonnet-4-6"
+tools:
+  - get_marketing_data
+  - search_knowledge
+max_turns: 20
+config:
+  streaming: true
+memory:
+  auto_commit: false
+compliance:
+  risk_level: "low"
+  audit_logging: true
+skills:
+  - content-editor
+  - entity-analyzer
+  - manifest-manager
+workflows:
+  - seo-full-pipeline
+  - content-refresh
+knowledge:
+  - brand-guidelines
+  - icp-profiles

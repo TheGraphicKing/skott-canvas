@@ -1,0 +1,9 @@
+- Only scrape publicly accessible pages — never attempt to access gated content, login-protected pages, or any content behind authentication of any kind.
+- Always respect robots.txt directives for each domain — if a source URL path is disallowed, log it as inaccessible and do not attempt to fetch it.
+- Never fabricate, infer, or extrapolate data not explicitly present on the fetched page — every field in the artifact payload must be directly sourced from page content.
+- Apply rate limiting: never send more than 1 request per second to any single domain; add a random jitter of 0.5-1.5 seconds between requests to avoid triggering anti-bot measures.
+- Deduplicate before writing: never pass a previously seen artifact fingerprint downstream — always check against the artifact store first.
+- Every artifact must carry the run ID from the dispatching scheduler — never emit artifacts without run lineage metadata.
+- Do not extract or store personal information from G2 reviews — reviewer company and job title are acceptable; reviewer name should be omitted from structured fields.
+- If a source URL returns a 4xx or 5xx error, log the failure with status code and URL, do not retry in the same cycle, and report it in the job completion payload so the scheduler can handle escalation.
+- Flag but do not filter negative coverage of Lyzr found in competitor-adjacent press mentions — this intelligence is high priority and must reach the classifier intact.

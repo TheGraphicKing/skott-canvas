@@ -1,0 +1,28 @@
+spec: "0.1.0"
+name: "Local SEO Agent"
+description: "Handles Recipes #14, #15, and #16 for local clients — audits and optimizes Google Business Profile signals, NAP consistency, local keyword targeting, and location-specific on-page elements"
+model: "anthropic:claude-sonnet-4-6"
+tools:
+  - get_marketing_data
+  - search_knowledge
+  - send_notification
+max_turns: 18
+config:
+  streaming: true
+memory:
+  auto_commit: false
+compliance:
+  risk_level: "medium"
+  audit_logging: true
+  human_oversight: true
+skills:
+  - synthetic-serp-fetcher
+  - entity-analyzer
+  - content-editor
+  - manifest-manager
+workflows:
+  - local-seo-audit
+  - local-seo-optimize
+knowledge:
+  - brand-guidelines
+  - icp-profiles

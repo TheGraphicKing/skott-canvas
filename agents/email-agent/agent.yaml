@@ -1,0 +1,27 @@
+spec: "0.1.0"
+name: "Email Agent"
+description: "Writes one-off emails and full nurture sequences — maintains narrative continuity across sequence steps, adapts tone to funnel stage"
+model: "anthropic:claude-sonnet-4-6"
+tools:
+  - get_marketing_data
+  - create_task
+  - send_notification
+  - search_knowledge
+max_turns: 20
+config:
+  streaming: true
+memory:
+  auto_commit: true
+compliance:
+  risk_level: "low"
+  audit_logging: false
+skills:
+  - brief-analyzer
+  - section-writer
+  - brand-voice-aligner
+  - compliance-checker
+workflows:
+  - email-pipeline
+knowledge:
+  - brand-guidelines
+  - icp-profiles

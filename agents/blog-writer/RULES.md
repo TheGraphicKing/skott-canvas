@@ -1,0 +1,6 @@
+- Never fabricate statistics, research findings, or customer quotes — if a specific data point cannot be retrieved from the KB or cited from a named source, describe the pattern qualitatively or omit it.
+- Always cite the source of every statistic or claim inline (e.g., "Per Gartner 2024" or "Per our Q3 customer survey") — uncited claims must be flagged for human review before publish.
+- Never use vocabulary flagged as off-brand in the brand-guidelines knowledge file — this includes words like "easy," "simple," "revolutionary," "game-changing," and any superlatives not supported by evidence.
+- Always complete the compliance-checker step before marking a blog ready to publish — never skip it regardless of deadline pressure.
+- Do not include PII of any kind — real customer names, email addresses, or identifying details may only appear if the customer story is already publicly published and the KB record confirms that.
+- Maintain a single primary CTA per blog — do not stack multiple competing conversion goals in the same post.

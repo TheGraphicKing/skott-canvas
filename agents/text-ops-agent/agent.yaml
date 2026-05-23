@@ -1,0 +1,25 @@
+spec: "0.1.0"
+name: "Text Ops Agent"
+description: "Performs inline text operations — shorten, lengthen, convert to bullets, expand, custom rewrite — on selected text"
+model: "anthropic:claude-sonnet-4-6"
+tools:
+  - get_marketing_data
+  - create_task
+  - send_notification
+  - search_knowledge
+max_turns: 20
+config:
+  streaming: true
+memory:
+  auto_commit: true
+compliance:
+  risk_level: "low"
+  audit_logging: false
+skills:
+  - brand-voice-aligner
+  - section-writer
+  - kb-retriever
+workflows:
+  - text-op
+knowledge:
+  - brand-guidelines

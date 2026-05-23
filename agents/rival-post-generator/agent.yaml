@@ -1,0 +1,29 @@
+spec: "0.1.0"
+name: "Rival Post Generator"
+description: "Given a competitor claim, theme, or narrative detected in the intelligence pipeline, drafts a counter-narrative content asset in Lyzr's authoritative voice — blog posts, LinkedIn posts, and positioning statements"
+model: "anthropic:claude-sonnet-4-6"
+tools:
+  - search_knowledge
+  - get_marketing_data
+  - create_task
+  - send_notification
+max_turns: 20
+config:
+  streaming: true
+memory:
+  auto_commit: true
+compliance:
+  risk_level: "medium"
+  audit_logging: true
+  human_oversight: true
+skills:
+  - counter-narrative-writer
+  - brand-voice-aligner
+  - content-generation
+  - compliance-checker
+workflows:
+  - rival-response
+knowledge:
+  - competitor-intel
+  - icp-profiles
+  - brand-guidelines

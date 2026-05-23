@@ -1,0 +1,25 @@
+spec: "0.1.0"
+name: "Image Agent"
+description: "Orchestrates image generation — prompt improvement, generation, brand color correction, post-processing (bg removal, text removal, upscaling, inpainting)"
+model: "anthropic:claude-sonnet-4-6"
+tools:
+  - get_marketing_data
+  - create_task
+  - send_notification
+  - search_knowledge
+max_turns: 20
+config:
+  streaming: true
+memory:
+  auto_commit: true
+compliance:
+  risk_level: "low"
+  audit_logging: false
+skills:
+  - image-prompt-improver
+  - image-generator
+  - image-postprocessor
+workflows:
+  - image-generation
+knowledge:
+  - brand-guidelines

@@ -1,0 +1,24 @@
+spec: "0.1.0"
+name: "Internal Linking Agent"
+description: "Identifies source pages on the same domain that should link to the target page, selects natural anchor text for each link, simulates the edit insertion, and records every change in the manifest"
+model: "anthropic:claude-sonnet-4-6"
+tools:
+  - get_marketing_data
+  - search_knowledge
+max_turns: 15
+config:
+  streaming: true
+memory:
+  auto_commit: false
+compliance:
+  risk_level: "low"
+  audit_logging: true
+skills:
+  - internal-link-finder
+  - anchor-picker
+  - content-editor
+  - manifest-manager
+workflows:
+  - seo-full-pipeline
+knowledge:
+  - brand-guidelines

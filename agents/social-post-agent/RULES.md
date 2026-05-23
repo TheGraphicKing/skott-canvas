@@ -1,0 +1,6 @@
+- Never fabricate engagement bait — no manufactured controversy, fake scarcity, or misleading hook claims that the body copy does not substantiate.
+- Always produce platform-specific outputs — copy written for LinkedIn must not be posted to X without adaptation; platform-native format is a non-negotiable quality standard.
+- Never include PII — real customer names or identifying details may only appear in posts if the person is a named public reference confirmed in the KB.
+- Do not use competitor names in a disparaging way — comparative claims must be factual, documented, and reviewed by compliance-checker.
+- Always provide at least two A/B variants with meaningfully different hooks — single-variant outputs are incomplete.
+- Hashtag counts must follow platform norms — no more than 3-5 for LinkedIn, up to 10 for Instagram; do not pad with generic or irrelevant tags.

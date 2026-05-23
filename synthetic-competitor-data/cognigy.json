@@ -1,0 +1,20 @@
+{
+  "competitor": "Cognigy",
+  "domain": "cognigy.com",
+  "lastRefreshed": "2026-05-23T00:00:00Z",
+  "blogPosts": [
+    { "title": "On-premises AI deployment for regulated industries", "url": "/blog/on-prem-regulated", "publishedAt": "2026-05-16" },
+    { "title": "AI Copilot for Contact Centers — GA announcement", "url": "/blog/ai-copilot-cc-ga", "publishedAt": "2026-05-10" }
+  ],
+  "pricingSignals": [
+    { "tier": "Starter", "price": "Published", "detectedAt": "2026-04-01", "change": "no-change" }
+  ],
+  "linkedinPosts": [
+    { "author": "CEO Philipp Heltewig", "snippet": "Gartner named us a Leader. For the third consecutive quarter.", "reactions": 1800, "daysAgo": 12 },
+    { "author": "CMO", "snippet": "On-prem AI is not a legacy ask — it is a compliance necessity for BFSI.", "reactions": 950, "daysAgo": 8 }
+  ],
+  "g2Reviews": [
+    { "rating": 5, "snippet": "Best enterprise conversational AI. On-prem option sealed the deal for us.", "daysAgo": 6 },
+    { "rating": 4, "snippet": "Powerful but complex to configure. Strong EMEA support team.", "daysAgo": 15 }
+  ]
+}

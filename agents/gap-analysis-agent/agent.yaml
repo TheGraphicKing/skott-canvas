@@ -1,0 +1,28 @@
+spec: "0.1.0"
+name: "Gap Analysis Agent"
+description: "Compares Lyzr's positioning vs. each competitor across 11 strategic dimensions and produces a scored gap matrix that identifies where Lyzr leads, matches, or trails — updated each scan cycle"
+model: "anthropic:claude-sonnet-4-6"
+tools:
+  - search_knowledge
+  - get_marketing_data
+  - create_task
+  - send_notification
+max_turns: 25
+config:
+  streaming: true
+memory:
+  auto_commit: true
+compliance:
+  risk_level: "medium"
+  audit_logging: true
+  human_oversight: false
+skills:
+  - gap-matrix-builder
+  - impact-scorer
+workflows:
+  - competitor-scan-cycle
+  - gap-review
+knowledge:
+  - competitor-intel
+  - icp-profiles
+  - brand-guidelines

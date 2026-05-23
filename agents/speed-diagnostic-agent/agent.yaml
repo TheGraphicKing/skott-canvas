@@ -1,0 +1,22 @@
+spec: "0.1.0"
+name: "Speed Diagnostic Agent"
+description: "Checks synthetic TTFB and CLS for the target URL, classifies scores against Core Web Vitals thresholds, identifies likely root causes, and produces a prioritized set of technical remediation recommendations"
+model: "anthropic:claude-sonnet-4-6"
+tools:
+  - get_marketing_data
+  - search_knowledge
+max_turns: 10
+config:
+  streaming: true
+memory:
+  auto_commit: false
+compliance:
+  risk_level: "low"
+  audit_logging: false
+skills:
+  - speed-checker
+  - manifest-manager
+workflows:
+  - seo-full-pipeline
+knowledge:
+  - competitor-intel

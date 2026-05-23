@@ -1,0 +1,34 @@
+spec: "0.1.0"
+name: "Competitor Scheduler"
+description: "Orchestrates recurring competitor intelligence scans on a configurable interval (default 3h), dispatching scrape jobs per competitor and surfacing failures for human review"
+model: "anthropic:claude-sonnet-4-6"
+tools:
+  - create_task
+  - send_notification
+  - search_knowledge
+  - get_marketing_data
+max_turns: 15
+config:
+  streaming: false
+  scan_interval_hours: 3
+  competitors:
+    - moveworks
+    - servicemax
+    - glean
+    - leena-ai
+    - aisera
+    - freshworks-freddy
+    - ibm-watsonx
+    - microsoft-copilot
+memory:
+  auto_commit: true
+compliance:
+  risk_level: "low"
+  audit_logging: true
+skills:
+  - competitor-scraper
+workflows:
+  - competitor-scan-cycle
+knowledge:
+  - competitor-intel
+  - icp-profiles
