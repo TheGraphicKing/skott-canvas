@@ -26,6 +26,7 @@ import {
 import { useAgentRunsStore } from "@/lib/agent-runs-store";
 import { toast } from "@/lib/toast-store";
 import { buildSeoDeliverableContent } from "@/lib/artifacts/seo-content-builders";
+import { SeoReportModal } from "./SeoReportModal";
 
 // ─── Tokens ───────────────────────────────────────────────────────────────────
 const BG      = "#0f1117";
@@ -724,7 +725,7 @@ function ModalShell({
 }
 
 // ─── Actions Bar ──────────────────────────────────────────────────────────────
-type ActionModal = "apply" | "compare" | "rerun" | null;
+type ActionModal = "apply" | "compare" | "rerun" | "report" | null;
 
 function ActionsBar({ run }: { run: RunInstance }) {
   const close = useSeoWorkspaceStore((s) => s.close);
@@ -738,9 +739,6 @@ function ActionsBar({ run }: { run: RunInstance }) {
     const next = new Date(Date.now() + 30 * 24 * 3600 * 1000);
     toast(`Re-audit scheduled for ${next.toLocaleDateString()}. ${run.script.recipeName} will re-run on ${run.script.targetUrl}.`, { type: "success", duration: 8000 });
   };
-  const handleClientPdf = () => {
-    toast(`Generating client-facing PDF for ${run.script.targetUrl}. Find it in the deliverables tracker once it's ready.`, { type: "info" });
-  };
   const handleCmoApproval = () => {
     toast(`Sent ${run.script.recipeName} deliverables to the CMO approval queue in Command Centre.`, { type: "success", duration: 8000 });
   };
@@ -748,12 +746,21 @@ function ActionsBar({ run }: { run: RunInstance }) {
     toast(`Battle card update queued for the Sales team. Competitive intel from this run is included.`, { type: "success", duration: 8000 });
   };
 
-  const buttons: { label: string; icon: React.ElementType; onClick: () => void; primary?: boolean }[] = [
-    { label: "Apply All Changes", icon: Sparkles, onClick: () => setModal("apply"), primary: true },
+  const reportReady = Boolean(run.completedReport);
+
+  const buttons: { label: string; icon: React.ElementType; onClick: () => void; primary?: boolean; disabled?: boolean; title?: string }[] = [
+    {
+      label: "View Full Report",
+      icon: FileBarChart,
+      onClick: () => setModal("report"),
+      primary: true,
+      disabled: !reportReady,
+      title: reportReady ? undefined : "Report assembles once the run completes.",
+    },
+    { label: "Apply All Changes", icon: Sparkles, onClick: () => setModal("apply") },
     { label: "Save as Audit Only", icon: ShieldCheck, onClick: handleAuditOnly },
     { label: "Schedule Re-Audit (30d)", icon: Calendar, onClick: handleSchedule },
     { label: "Run on Different Page", icon: Globe, onClick: () => setModal("rerun") },
-    { label: "Generate Client PDF", icon: FileBarChart, onClick: handleClientPdf },
     { label: "Send to CMO Approval", icon: Send, onClick: handleCmoApproval },
     { label: "Send to Sales (Battle Card)", icon: Megaphone, onClick: handleSales },
     { label: "Compare Against Last Run", icon: GitCompare, onClick: () => setModal("compare") },
@@ -772,18 +779,22 @@ function ActionsBar({ run }: { run: RunInstance }) {
           </span>
         </div>
         <div style={{ width: 1, height: 18, background: BORDER, flexShrink: 0 }} />
-        {buttons.map(({ label, icon: Icon, onClick, primary }) => (
+        {buttons.map(({ label, icon: Icon, onClick, primary, disabled, title }) => (
           <button
             key={label}
             onClick={onClick}
+            disabled={disabled}
+            title={title}
             style={{
               display: "flex", alignItems: "center", gap: 5, flexShrink: 0,
               padding: "6px 11px", borderRadius: 6,
               border: `1px solid ${primary ? GREEN : BORDER}`,
               background: primary ? `${GREEN}20` : "transparent",
               color: primary ? GREEN : TEXT,
-              cursor: "pointer", fontSize: 11, fontWeight: primary ? 800 : 600,
+              cursor: disabled ? "not-allowed" : "pointer",
+              fontSize: 11, fontWeight: primary ? 800 : 600,
               whiteSpace: "nowrap",
+              opacity: disabled ? 0.5 : 1,
             }}
           >
             <Icon size={11} /> {label}
@@ -795,6 +806,9 @@ function ActionsBar({ run }: { run: RunInstance }) {
         {modal === "apply" && <ApplyChangesModal key="apply" run={run} onClose={() => setModal(null)} />}
         {modal === "compare" && <CompareLastRunModal key="compare" run={run} onClose={() => setModal(null)} />}
         {modal === "rerun" && <RunOnDifferentPageModal key="rerun" run={run} onClose={() => setModal(null)} />}
+        {modal === "report" && run.completedReport && (
+          <SeoReportModal key="report" report={run.completedReport} onClose={() => setModal(null)} />
+        )}
       </AnimatePresence>
     </>
   );

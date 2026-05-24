@@ -11,6 +11,7 @@ import {
   type FindingPayload,
   type DeliverableUpdatePayload,
   type MeterUpdatePayload,
+  type RecipeReport,
 } from "./seo-choreographer-script";
 import { useAgentRunsStore, type AgentRun, type RunStep } from "./agent-runs-store";
 
@@ -75,6 +76,7 @@ export interface RunInstance {
   deliverableStates: Record<string, LiveDeliverableState>;
   meter: LiveMeter;
   pushedToAgentRuns: boolean;
+  completedReport: RecipeReport | null;
 }
 
 // ─── Store state / actions ────────────────────────────────────────────────────
@@ -228,6 +230,7 @@ function buildAgentRunFromInstance(run: RunInstance): AgentRun {
     seoBeforeScore: beforeAfter?.[0],
     seoAfterScore: beforeAfter?.[1],
     seoFindingsCount: run.findings.length,
+    seoReport: run.completedReport ?? undefined,
   };
 }
 
@@ -272,6 +275,7 @@ function buildStore() {
         deliverableStates: buildInitialDeliverableStates(script),
         meter: { ...EMPTY_METER },
         pushedToAgentRuns: false,
+        completedReport: null,
       };
 
       // If there's already an active run, push it into background widgets.
@@ -376,9 +380,15 @@ function buildStore() {
         const total = run.script.totalDurationSec;
 
         if (next >= total) {
-          // Drain remaining events and complete.
+          // Drain remaining events and complete. Stamp completedReport onto
+          // the run so the View Full Report button (and the agent-runs detail
+          // card) have a single source of truth that survives unmount.
           const drained = applyEventsToRun(run, prev, total);
-          const completed: RunInstance = { ...drained, status: "completed", elapsedSec: total };
+          const completedReport: RecipeReport = {
+            ...run.script.report,
+            generatedAt: new Date().toISOString(),
+          };
+          const completed: RunInstance = { ...drained, status: "completed", elapsedSec: total, completedReport };
           updates[run.runId] = completed;
           if (!completed.pushedToAgentRuns) {
             newlyCompleted.push(completed);

@@ -73,6 +73,53 @@ export interface TimelineEvent {
     | MeterUpdatePayload;
 }
 
+export type ReportSeverity = "critical" | "high" | "medium" | "low" | "info";
+export type ReportType =
+  | "recovery" | "internal-links" | "light-refresh" | "audit-pdf" | "diagnostic" | "site-wide-linking";
+
+export interface RecipeReport {
+  reportType: ReportType;
+  title: string;
+  subtitle: string;
+  generatedAt: string;
+  executiveSummary: string;
+  scoreSummary: {
+    metric: string;
+    before: number;
+    after: number;
+    competitorAvg: number;
+    interpretation: string;
+  };
+  topFindings: { severity: ReportSeverity; title: string; description: string; action: string }[];
+  entityCoverage?: {
+    added: string[];
+    skipped: { entity: string; reason: string }[];
+    highlyRelatedWords: string[];
+  };
+  internalLinks?: { sourceUrl: string; targetUrl: string; anchorText: string; reason: string }[];
+  editsApplied?: { location: string; original: string; revised: string; rationale: string }[];
+  siteWideSummary?: { pageUrl: string; scansRun: number; linksAdded: number; status: string; notes: string }[];
+  recommendations: {
+    critical: string[];
+    high: string[];
+    medium: string[];
+    quickWins: string[];
+  };
+  thirtySixtyNinetyPlan: {
+    thirtyDays: string;
+    sixtyDays: string;
+    ninetyDays: string;
+  };
+  meta: {
+    targetUrl: string;
+    targetKeyword: string;
+    recipeName: string;
+    runDurationSeconds: number;
+    equivalentHumanHours: number;
+    netSavingsUsd: number;
+  };
+}
+
 export interface ChoreographyScript {
   scriptId: string;
   recipeName: string;
@@ -84,6 +131,7 @@ export interface ChoreographyScript {
   deliverables: ChoreographyDeliverable[];
   timeline: TimelineEvent[];
   finalSummary: string;
+  report: RecipeReport;
 }
 
 // ─── Event builder helpers ────────────────────────────────────────────────────
@@ -464,6 +512,122 @@ export const R1_TIMELINE: TimelineEvent[] = [
 
 // ─── Recipe #1 Script ─────────────────────────────────────────────────────────
 
+const R1_REPORT: RecipeReport = {
+  reportType: "recovery",
+  title: "SEO Recovery Audit — /solutions/bfsi",
+  subtitle: "Target keyword: AI compliance BFSI",
+  generatedAt: "PENDING",
+  executiveSummary:
+    "The /solutions/bfsi page entered this workflow ranked at position 11 with a related-important (RI) score of 0.61 — meaningfully below the competitor median of 0.74 and far from the page-1 threshold for 'AI compliance BFSI'. The scan identified the root cause as entity-coverage rather than content quality: 14 of the 47 entities that consistently appear across the top-10 SERP were entirely absent from the page, with the most critical gaps being 'RBI AI guidelines', 'model risk management', 'data sovereignty', and 'AI audit trail'.\n\nOver 285 seconds, ten specialist agents executed 30 of 32 planned on-page edits: 4 H2 rewrites for entity signal, 12 entity insertions across 5 sections (including 2 net-new sections), 3 internal links from high-relevance source pages, Article schema markup, and 8 alt-text rewrites. Two proposed edits were intentionally skipped — 'SEBI AI regulations' (no natural insertion point) and 'regulatory sandbox' (would feel grafted onto existing content). Both are documented for human review.\n\nPost-edit verification confirmed an RI score of 0.82 (+0.21, +34%), placing the page above competitor consensus. Title, slug, H1, and structural invariants were preserved. Compliance scan passed at 98/100 with one low-risk marketing-language flag logged. Two off-page issues — page TTFB (847ms vs competitor avg 320ms) and the 36% word-count gap to competitor median — are flagged for engineering follow-up and Recipe #3 respectively.\n\nThis work represents an estimated 11h 20m of manual analyst time, completed in just under 5 minutes of agent time at a compute cost of $0.41, for a net efficiency of $845.47.",
+  scoreSummary: {
+    metric: "related_important score",
+    before: 0.61,
+    after: 0.82,
+    competitorAvg: 0.74,
+    interpretation: "Page now exceeds competitor consensus by +0.08; eligible for AI Overview citation.",
+  },
+  topFindings: [
+    { severity: "critical", title: "14 critical entities missing from page",
+      description: "The page covered only 33 of the 47 entities that appear in 5+ of the top-10 SERP results. 'RBI AI guidelines', 'model risk management', and 'AI audit trail' each appear in 9+ of 10 competitor pages and were entirely absent.",
+      action: "12 of 14 missing entities inserted across H2s, body, and alt text. 2 documented as 'considered but not added'." },
+    { severity: "critical", title: "Vague H2 structure with zero entity signal",
+      description: "All 6 H2s were generic ('What is AI Compliance?', 'Why It Matters'…) and contained zero of the 4 critical-tier entities. Average heading entity-density score: 0.08/1.0.",
+      action: "4 H2s rewritten to entity-anchored variants. Heading entity density raised to 0.79/1.0." },
+    { severity: "high", title: "Page underlinked internally",
+      description: "Only 2 inbound links to /solutions/bfsi from elsewhere on lyzr.ai, both from footer navigation — none from main-content paragraphs. Competitor median is 8.4 inbound links.",
+      action: "3 net-new inbound links inserted from /blog/agentic-ai-future, /agenticos, and /blog/rbi-ai-guidelines, all from natural paragraph context." },
+    { severity: "high", title: "No schema markup on page",
+      description: "7 of 10 top competitors implement Article or WebPage JSON-LD schema; the target page had none, removing it from rich-result eligibility.",
+      action: "Article JSON-LD schema injected into <head> with full required fields. Validated against schema.org/Article." },
+    { severity: "medium", title: "Word count 64% below competitor median",
+      description: "Pre-edit length: 847 words. Competitor median for this query: 2,340 words. Even with the +651 words added in this run, a 36% gap remains.",
+      action: "Out of scope for recovery recipe. Recipe #3 (Content Expansion) recommended to close the remaining gap." },
+    { severity: "medium", title: "Image alt text carried no entity signal",
+      description: "All 8 page images used generic alt text ('screenshot', 'diagram') or empty alt. Image alt text is one of Google's documented entity-recognition inputs.",
+      action: "All 8 alt-text values rewritten with entity-rich, WCAG-compliant descriptions. +5 net entity signals added through images alone." },
+    { severity: "low", title: "Marketing language flagged for review",
+      description: "Existing copy in section 5 includes 'industry-leading compliance outcomes' — classified as low-risk marketing language by the compliance agent.",
+      action: "Logged in audit trail; no edit applied. Recommend human review before next publish cycle." },
+    { severity: "info", title: "Page TTFB above competitive threshold",
+      description: "Time-to-first-byte measured at 847ms; competitor average is 320ms. This is an off-page (server) issue that on-page optimization cannot fix.",
+      action: "Flagged for engineering follow-up. Listed in the deliverables manifest's engineering-queue section." },
+  ],
+  entityCoverage: {
+    added: ["RBI AI guidelines", "model risk management", "data sovereignty", "AI audit trail", "deterministic AI",
+            "compliance automation", "on-premises deployment", "regulatory reporting", "model governance",
+            "explainability requirements", "model validation framework", "third-party AI risk"],
+    skipped: [
+      { entity: "SEBI AI regulations", reason: "No natural insertion point in existing content; forcing insertion would degrade readability." },
+      { entity: "regulatory sandbox", reason: "Existing copy discusses regulatory readiness without the sandbox concept; would feel grafted on." },
+    ],
+    highlyRelatedWords: ["audit trail", "compliance framework", "risk-based assessment", "supervised deployment",
+                         "documented decision-making", "model lineage", "consent-aware processing"],
+  },
+  internalLinks: [
+    { sourceUrl: "/blog/agentic-ai-future", targetUrl: "/solutions/bfsi",
+      anchorText: "compliance automation for regulated industries",
+      reason: "Source paragraph already discusses responsible deployment in regulated environments; link is contextually natural." },
+    { sourceUrl: "/agenticos", targetUrl: "/solutions/bfsi",
+      anchorText: "compliance-ready AgenticOS deployment for BFSI",
+      reason: "Product-comparison section is a direct upgrade path from /agenticos to a BFSI-specific deployment story." },
+    { sourceUrl: "/blog/rbi-ai-guidelines", targetUrl: "/solutions/bfsi",
+      anchorText: "meeting RBI AI compliance requirements",
+      reason: "Anchor text doubles as a critical entity signal; source page is the highest-relevance candidate at 0.95." },
+  ],
+  editsApplied: [
+    { location: "Section 2 / H2 #1", original: "What is AI Compliance?",
+      revised: "RBI AI Guidelines and the Case for Agentic Compliance Automation",
+      rationale: "Inserts two critical entities; preserves intent; reads naturally; 60 chars (under 70-char cap)." },
+    { location: "Section 3 / H2 #2", original: "Why BFSI Needs AI Compliance",
+      revised: "Why BFSI Compliance Breaks Under Manual Workflows",
+      rationale: "Anchors heading to a specific intent the reader has; adds 'manual workflows' as an entity signal." },
+    { location: "Section 4 / H2 #3", original: "How Lyzr Helps",
+      revised: "How Lyzr AgenticOS Satisfies Model Risk Management Requirements",
+      rationale: "Critical entity 'model risk management' surfaces in heading position; anchor ID preserved to avoid breaking in-page links." },
+    { location: "Section 1, paragraph 3, line 47", original: "…required under Indian banking regulations.",
+      revised: "…required under RBI AI guidelines and the data governance frameworks established by SEBI.",
+      rationale: "Replaces vague phrase with specific entities; +10 words, +2 critical entities; readability preserved." },
+    { location: "Section 2, paragraph 1", original: "…consistent results across all deployments.",
+      revised: "…consistent, deterministic results that satisfy model risk management requirements across all regulated deployments.",
+      rationale: "Synonym substitution + entity insertion in one edit; readability score remains 91/100." },
+    { location: "Section 4 (new sub-section, ~140 words)", original: "(none — net-new content)",
+      revised: "Why BFSI Compliance Requires Deterministic AI Audit Trails — net-new 210-word section.",
+      rationale: "Closes the 'AI audit trail' gap where no natural insertion point existed in pre-edit copy." },
+    { location: "Section 7 (new sub-section, ~148 words)", original: "(none — net-new content)",
+      revised: "On-Premises Deployment and Data Sovereignty for BFSI — net-new section closing the deployment-narrative gap.",
+      rationale: "Required by 9/10 competitors; addresses 'on-premises deployment' + 'data sovereignty' entity gap together." },
+  ],
+  recommendations: {
+    critical: [],
+    high: [
+      "Run Recipe #3 (Content Expansion) within 30 days to close the remaining 842-word gap to competitor median.",
+      "Engineering: address LCP (3.8s) and TTFB (847ms) — both flagged in deliverables manifest. Cannot be fixed on-page.",
+    ],
+    medium: [
+      "Schedule a 60-day re-audit of /solutions/bfsi to verify ranking trajectory and catch any SERP regressions.",
+      "Refresh top 5 supporting cluster pages with the same recipe to reinforce topical authority.",
+      "Add internal links from 2-3 newer blog posts as they're published to maintain inbound-link momentum.",
+    ],
+    quickWins: [
+      "Review the 'industry-leading compliance outcomes' marketing claim flagged in section 5 before the next publish cycle.",
+      "Confirm the 99.9% compliance claim on line 178 has a cited source — currently flagged for legal queue.",
+    ],
+  },
+  thirtySixtyNinetyPlan: {
+    thirtyDays: "Re-publish the optimized /solutions/bfsi page and monitor ranking + impressions in GSC daily for the first 14 days. Queue 2 supporting blog posts (one on RBI AI guidelines, one on model risk management under SR 11-7) targeting cluster keywords that will internal-link toward the target page. Engineering ticket for LCP / TTFB fixes filed and groomed.",
+    sixtyDays: "Refresh the top 5 BFSI-cluster blog posts using Recipe #6 (Light Refresh) to maintain freshness signal and reinforce internal linking. Run Recipe #3 (Content Expansion) on /solutions/bfsi to close the remaining word-count gap to competitor median — projected RI lift of +0.04 to +0.07.",
+    ninetyDays: "Re-audit /solutions/bfsi with the full Recipe #1 pass. Evaluate whether the page has reached page-1 stability. If not, consider Recipe #2 (Site-Wide Internal Linking) to strengthen domain-level authority signals into the BFSI cluster, and review backlink acquisition opportunities for cluster-level support.",
+  },
+  meta: {
+    targetUrl: "/solutions/bfsi",
+    targetKeyword: "AI compliance BFSI",
+    recipeName: "Recipe #1 — Recover Stuck Page",
+    runDurationSeconds: 285,
+    equivalentHumanHours: 11.33,
+    netSavingsUsd: 845.47,
+  },
+};
+
 export const RECIPE_1_SCRIPT: ChoreographyScript = {
   scriptId: "recipe-1",
   recipeName: "Recipe #1 — Recover Stuck Page",
@@ -475,6 +639,7 @@ export const RECIPE_1_SCRIPT: ChoreographyScript = {
   deliverables: R1_DELIVERABLES,
   timeline: R1_TIMELINE,
   finalSummary: "Recipe #1 complete. RI score: 0.61 → 0.82 (+0.21). 12 entities added. 3 H2s rewritten. 3 internal links inserted. Article schema added. 30 of 32 planned edits applied. Compliance: 98/100. Equivalent human time: 11h 20m. Cost saved: $845.47. Next: Recipe #3 (Content Expansion) to close remaining 842-word gap.",
+  report: R1_REPORT,
 };
 
 // ─── Recipe #6 Agents ─────────────────────────────────────────────────────────
@@ -519,6 +684,87 @@ const R6_DELIVERABLES: ChoreographyDeliverable[] = [
   { id: "exec-summary",  name: "Executive Summary",      ext: "txt",  contentFn: "exec-summary" },
 ];
 
+const R6_REPORT: RecipeReport = {
+  reportType: "light-refresh",
+  title: "SEO Light Refresh — /blog/agentic-ai-future",
+  subtitle: "Target keyword: agentic AI enterprise",
+  generatedAt: "PENDING",
+  executiveSummary:
+    "The /blog/agentic-ai-future post entered this workflow already healthy — 2,100 words, 38 entities, RI score 0.71 — sitting just under the competitor median (0.74) for 'agentic AI enterprise'. A light-touch scan identified two stale 2024 statistics that the freshness algorithm penalizes and three secondary entities ('multi-agent orchestration', 'autonomous agents', 'AI safety') that competitor pages have started reinforcing in the last two quarters.\n\nFive agents completed the refresh in 135 seconds: stale statistics replaced with verifiable 2025 sources (McKinsey, Gartner), three entities inserted naturally (one synonym substitution, one supporting mention, one contextual addition), and the existing post structure preserved entirely — no H2 rewrites, no new sections, no schema changes. All 7 proposed edits were accepted; nothing was skipped.\n\nPost-edit verification confirmed an RI score of 0.79 (+0.08, +11%), bringing the page to parity with competitor consensus. Compliance scan passed at 100/100 with zero flags. Human-text scan averaged 91/100 across the refreshed sections.\n\nThis is the cheapest, lowest-risk recipe in the catalog — designed for monthly maintenance on already-ranking content. Runtime $0.08, equivalent human time 2h, net efficiency $97.92.",
+  scoreSummary: {
+    metric: "related_important score",
+    before: 0.71,
+    after: 0.79,
+    competitorAvg: 0.74,
+    interpretation: "Page now meets competitor consensus; maintenance pass successful.",
+  },
+  topFindings: [
+    { severity: "high", title: "Two stale 2024 statistics on page",
+      description: "The intro paragraph cited '85% of enterprises will deploy AI by 2024' (Gartner forecast) and '40% of enterprise apps will embed AI by 2024' (Gartner forecast). Both are now superseded by 2025 actuals.",
+      action: "Both statistics replaced with current 2025 figures from McKinsey (92% Fortune 1000 running AI) and Gartner (65% enterprise apps already embed AI). Sources cited inline." },
+    { severity: "medium", title: "Three secondary entities under-represented",
+      description: "Competitor pages have begun reinforcing 'multi-agent orchestration', 'autonomous agents', and 'AI safety' in the last 90 days. The target page mentioned related concepts but not the canonical phrases.",
+      action: "All 3 entities inserted naturally — one as a direct addition to paragraph 3, one as synonym substitution in paragraph 5, one as supporting mention in the closing section." },
+    { severity: "low", title: "Word count slightly below median",
+      description: "Pre-edit: 2,100 words; competitor median: 2,340 words. The 240-word gap is small enough that light refresh strategy is appropriate — full Recipe #3 would over-engineer a healthy page.",
+      action: "+27 words added via the entity insertions. No structural expansion attempted." },
+    { severity: "info", title: "Structure and headings preserved",
+      description: "Pre-edit structure (4 H2s, 8 H3s) already showed good entity signal coverage. No heading rewrites recommended.",
+      action: "Confirmed and preserved. Slug, title, H1, and canonical tag unchanged." },
+    { severity: "info", title: "Internal linking already adequate",
+      description: "Page has 6 healthy inbound links from main content of related cluster pages. No link gap identified.",
+      action: "No action taken. Linking re-verified during scoring pass." },
+  ],
+  entityCoverage: {
+    added: ["multi-agent orchestration", "autonomous agents", "AI safety"],
+    skipped: [],
+    highlyRelatedWords: ["agentic workflows", "supervised execution", "tool-use planning", "self-correction loops"],
+  },
+  editsApplied: [
+    { location: "Section 1, paragraph 2 (statistics block)",
+      original: "Gartner predicts 85% of enterprises will deploy AI by 2024.",
+      revised: "McKinsey (2025) reports 92% of Fortune 1000 companies are actively running AI workloads in production.",
+      rationale: "Replaces stale 2024 forecast with current 2025 actuals. Source verified." },
+    { location: "Section 1, paragraph 3 (statistics block)",
+      original: "Gartner forecasts 40% of enterprise applications will embed AI by 2024.",
+      revised: "Gartner (2025) now reports 65% of enterprise applications already embed AI capabilities.",
+      rationale: "Replaces stale 2024 forecast with current 2025 actuals; same source for narrative consistency." },
+    { location: "Section 2, paragraph 3", original: "…enabling complex agentic workflows.",
+      revised: "…enabling complex agentic workflows through multi-agent orchestration.",
+      rationale: "Natural addition of canonical entity phrase; surrounding context already discusses orchestration in different words." },
+    { location: "Section 3, paragraph 5", original: "…modern AI systems take action without human prompting.",
+      revised: "…modern autonomous agents take action without continuous human prompting.",
+      rationale: "Synonym substitution — 'AI systems' → 'autonomous agents'. Entity-richer without changing meaning." },
+    { location: "Closing section, paragraph 1", original: "(supporting sentence added)",
+      revised: "Responsible deployment requires both governance and AI safety considerations from day one.",
+      rationale: "Brief supporting mention of 'AI safety' — secondary entity, supporting tier. Single sentence, low intrusion." },
+  ],
+  recommendations: {
+    critical: [],
+    high: [],
+    medium: [
+      "Re-run Recipe #6 on this page in 90 days to catch any new stale statistics or emerging entity shifts.",
+      "Run Recipe #4 (Internal Links) on the broader agentic-AI cluster to strengthen authority into this post.",
+    ],
+    quickWins: [
+      "Use the same Light Refresh recipe on the next 3 highest-traffic blog posts in the cluster (estimated 6-9 hours of work, ~$300 saved).",
+    ],
+  },
+  thirtySixtyNinetyPlan: {
+    thirtyDays: "Monitor SERP position daily. Expect small ranking improvement (1-3 positions) as freshness signal propagates. No new work needed on this page.",
+    sixtyDays: "Run Recipe #4 (Internal Links) across the agentic-AI blog cluster. Three other cluster posts could benefit from the same Light Refresh — schedule sequentially.",
+    ninetyDays: "Re-run Recipe #6 on this page. If competitor median has shifted by more than +0.05 RI in the meantime, consider running Recipe #1 (full Recovery) instead.",
+  },
+  meta: {
+    targetUrl: "/blog/agentic-ai-future",
+    targetKeyword: "agentic AI enterprise",
+    recipeName: "Recipe #6 — Light Content Refresh",
+    runDurationSeconds: 135,
+    equivalentHumanHours: 3.33,
+    netSavingsUsd: 97.92,
+  },
+};
+
 export const RECIPE_6_SCRIPT: ChoreographyScript = {
   scriptId: "recipe-6",
   recipeName: "Recipe #6 — Light Content Refresh",
@@ -529,6 +775,7 @@ export const RECIPE_6_SCRIPT: ChoreographyScript = {
   agents: R6_AGENTS,
   deliverables: R6_DELIVERABLES,
   finalSummary: "Recipe #6 complete. RI score: 0.71 → 0.79 (+0.08). 3 entities added. 2 stale stats updated. 2 internal links activated. Compliance: 100/100. Next: Recipe #4 (Internal Links).",
+  report: R6_REPORT,
   timeline: [
     as(0,  PR, "working", "Fetching /blog/agentic-ai-future and parsing content"),
     f( 0,  PR, PRN, "discovery", "Fetching /blog/agentic-ai-future. Starting light-touch refresh scan."),

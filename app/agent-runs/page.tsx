@@ -4,10 +4,11 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Bot, CheckCircle, XCircle, Clock, ChevronDown, ChevronRight,
-  Search, Zap, AlertCircle, RotateCcw, FileText,
+  Search, Zap, AlertCircle, RotateCcw, FileText, FileBarChart,
 } from "lucide-react";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { useAgentRunsStore, type AgentRun, type RunStatus } from "@/lib/agent-runs-store";
+import { SeoReportModal } from "@/components/seo/SeoReportModal";
 
 const PRIMARY   = "hsl(25,62%,25%)";
 const MUTED     = "hsl(25,20%,50%)";
@@ -46,10 +47,16 @@ function formatDuration(ms: number) {
 
 function RunRow({ run }: { run: AgentRun }) {
   const [expanded, setExpanded] = useState(false);
+  const [reportOpen, setReportOpen] = useState(false);
   const color = STATUS_COLORS[run.status];
 
   return (
     <div style={{ borderTop: `1px solid ${BORDER}` }}>
+      <AnimatePresence>
+        {reportOpen && run.seoReport && (
+          <SeoReportModal report={run.seoReport} onClose={() => setReportOpen(false)} />
+        )}
+      </AnimatePresence>
       <button
         onClick={() => setExpanded((v) => !v)}
         style={{
@@ -142,6 +149,21 @@ function RunRow({ run }: { run: AgentRun }) {
                         </span>
                       ))}
                     </div>
+                  )}
+                  {run.seoReport && (
+                    <button
+                      onClick={() => setReportOpen(true)}
+                      style={{
+                        marginTop: 4, alignSelf: "flex-start",
+                        display: "inline-flex", alignItems: "center", gap: 5,
+                        padding: "5px 11px", borderRadius: 5,
+                        border: `1px solid ${AMBER}40`, background: `${AMBER}15`,
+                        color: AMBER, cursor: "pointer",
+                        fontSize: 11, fontWeight: 700,
+                      }}
+                    >
+                      <FileBarChart size={11} /> View Full Report
+                    </button>
                   )}
                 </div>
               )}

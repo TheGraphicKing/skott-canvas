@@ -1,6 +1,7 @@
 "use client";
 
 import { create } from "zustand";
+import type { RecipeReport } from "./seo-choreographer-script";
 
 export type RunStatus = "success" | "failed" | "running";
 
@@ -30,6 +31,7 @@ export interface AgentRun {
   seoBeforeScore?: number;
   seoAfterScore?: number;
   seoFindingsCount?: number;
+  seoReport?: RecipeReport;
 }
 
 const SEED_RUNS: AgentRun[] = [
